@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pedidos | Panadería Cariamanga</title>
+<link rel="stylesheet" href="CSS/css/estilos.css">
+
+<style>
+.container{
+    max-width:900px;
+    margin:40px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th, td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+th{
+    background:#ff7a18;
+    color:white;
+}
+.eliminar{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+    border-radius:5px;
+}
+.total{
+    text-align:right;
+    font-size:20px;
+    font-weight:bold;
+    margin-top:15px;
+}
+form input, form button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+form button{
+    background:#ff7a18;
+    color:white;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="productos.html">Productos</a>
+<a href="pedidos.html">Pedidos</a>
+<a href="contactos.html">Contactos</a>
+</nav>
+</header>
+
+<section class="container">
+
+<h2>🧾 Detalle del Pedido</h2>
+
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Precio</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody id="detallePedido"></tbody>
+</table>
+
+<p class="total">Total: $<span id="totalPedido">0.00</span></p>
+
+<hr>
+
+<h3>📋 Datos del Cliente</h3>
+<form onsubmit="enviarPedido(event)">
+<input type="text" placeholder="Nombre completo" required>
+<input type="tel" placeholder="Teléfono" required>
+<input type="text" placeholder="Dirección" required>
+<button type="submit">Confirmar Pedido</button>
+</form>
+
+</section>
+
+<footer>
+<p>Panadería Cariamanga © 2026</p>
+</footer>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+const tbody = document.getElementById("detallePedido");
+const totalSpan = document.getElementById("totalPedido");
+
+const panes = [
+ "Bollo","Pan de sal","Palanqueta","Pan de leche",
+ "Roscas","Pan dulce","Enrollado","Cañas","Roscas rojas"
+];
+
+function render(){
+    tbody.innerHTML="";
+    let total=0;
+    let conteo={};
+
+    carrito.forEach(p=>{
+        if(panes.includes(p.nombre)){
+            conteo[p.nombre]=(conteo[p.nombre]||0)+1;
+        }else{
+            total+=p.precio;
+        }
+    });
+
+    for(let pan in conteo){
+        let c=conteo[pan];
+        let g6=Math.floor(c/6);
+        let r=c%6;
+        let g3=Math.floor(r/3);
+        let u=r%3;
+        total+=g6*1.00+g3*0.50+u*0.20;
+    }
+
+    carrito.forEach((p,i)=>{
+        let tr=document.createElement("tr");
+        tr.innerHTML=`
+        <td>${p.nombre}</td>
+        <td>$${p.precio.toFixed(2)}</td>
+        <td><button class="eliminar" onclick="eliminar(${i})">❌</button></td>`;
+        tbody.appendChild(tr);
+    });
+
+    totalSpan.textContent=total.toFixed(2);
+    localStorage.setItem("carrito",JSON.stringify(carrito));
+}
+
+function eliminar(i){
+    carrito.splice(i,1);
+    render();
+}
+
+function enviarPedido(e){
+    e.preventDefault();
+
+    const nombre = e.target[0].value;
+    const telefono = e.target[1].value;
+    const direccion = e.target[2].value;
+
+    let mensaje = `🧾 *Pedido Panadería Cariamanga*%0A%0A`;
+    carrito.forEach(p=>{
+        mensaje+=`• ${p.nombre} - $${p.precio.toFixed(2)}%0A`;
+    });
+
+    mensaje+=`%0A*Total:* $${totalSpan.textContent}%0A`;
+    mensaje+=`%0A👤 *Cliente:* ${nombre}`;
+    mensaje+=`%0A📞 *Teléfono:* ${telefono}`;
+    mensaje+=`%0A📍 *Dirección:* ${direccion}`;
+
+    const telefonoNegocio = "593997164621";
+    window.open(`https://wa.me/${telefonoNegocio}?text=${mensaje}`,"_blank");
+
+    localStorage.removeItem("carrito");
+}
+
+render();
+</script>
+
+
+</body>
+</html>

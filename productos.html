@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Productos | Panadería Cariamanga</title>
+<link rel="stylesheet" href="CSS/css/estilos.css">
+</head>
+<body>
+
+<header>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="productos.html">Productos</a>
+<a href="pedidos.html">Pedidos</a>
+<a href="contactos.html">Contactos</a>
+</nav>
+</header>
+
+<section class="container">
+<h2>Nuestros Productos</h2>
+<p>Haz clic para agregar al carrito</p>
+
+<div class="galeria">
+
+<!-- 🥖 PANES (con descuento automático) -->
+<div class="card" onclick="agregar('Bollo',0.20,true)">
+<img src="IMAGENES/bollo.jpeg"><h4>Bollo</h4><span>$0.20</span>
+</div>
+
+<div class="card" onclick="agregar('Pan de sal',0.20,true)">
+<img src="IMAGENES/pan de sal.jpeg"><h4>Pan de sal</h4><span>$0.20</span>
+</div>
+
+<div class="card" onclick="agregar('Palanqueta',0.20,true)">
+<img src="IMAGENES/palanquetas.jpeg"><h4>Palanqueta</h4><span>$0.20</span>
+</div>
+
+<div class="card" onclick="agregar('Pan de leche',0.20,true)">
+<img src="IMAGENES/pan de leche.jpeg"><h4>Pan de leche</h4><span>$0.20</span>
+</div>
+
+<div class="card" onclick="agregar('Roscas',0.20,true)">
+<img src="IMAGENES/roscas2.jpeg"><h4>Roscas</h4><span>$0.20</span>
+</div>
+
+<div class="card" onclick="agregar('Pan dulce',0.20,true)">
+<img src="IMAGENES/pan de dulce2.jpeg"><h4>Pan de Dulce</h4><span>$0.20</span>
+</div>
+
+<div class="card" onclick="agregar('Enrollado',0.20,true)">
+<img src="IMAGENES/pan enrrollado.jpeg"><h4>Enrollado</h4><span>$0.20</span>
+</div>
+
+<div class="card" onclick="agregar('Cañas',0.20,true)">
+<img src="IMAGENES/cañas.jpeg"><h4>Cañas</h4><span>$0.20</span>
+</div>
+
+<div class="card" onclick="agregar('Roscas rojas',0.20,true)">
+<img src="IMAGENES/roscas rojas.jpeg"><h4>Roscas rojas</h4><span>$0.20</span>
+</div>
+
+<!-- 🥟 OTROS PRODUCTOS -->
+<div class="card" onclick="agregar('Empanadas',0.25)">
+<img src="IMAGENES/empanadas.jpeg"><h4>Empanadas</h4><span>$0.25</span>
+</div>
+
+<div class="card" onclick="agregar('Melvas o Conchas',0.25)">
+<img src="IMAGENES/melvas.jpeg"><h4>Melvas / Conchas</h4><span>$0.25</span>
+</div>
+
+<div class="card" onclick="agregar('Rosquillas',0.10)">
+<img src="IMAGENES/roscas.jpeg"><h4>Rosquillas</h4><span>$0.10</span>
+</div>
+
+<div class="card" onclick="agregar('Suspiros grandes',0.10)">
+<img src="IMAGENES/suspiros.jpeg"><h4>Suspiros grandes</h4><span>$0.10</span>
+</div>
+
+<div class="card" onclick="agregar('Suspiros pequeños',0.05)">
+<img src="IMAGENES/suspiros_pequeños.jpeg"><h4>Suspiros pequeños</h4><span>$0.05</span>
+</div>
+
+<div class="card" onclick="agregar('Empanadillas hojaldre 2 un',0.25)">
+<img src="IMAGENES/empanadillas de ojalde.jpeg"><h4>Empanadillas de ojalde 2 por</h4><span>$0.25</span>
+</div>
+
+<div class="card" onclick="agregar('Empanadillas hojaldre 4 un',0.50)">
+<img src="IMAGENES/empanadillas de ojalde.jpeg"><h4>Empanadillas de ojalde 4 por</h4><span>$0.50</span>
+</div>
+
+<div class="card" onclick="agregar('Empanadillas hojaldre 8 un',1.00)">
+<img src="IMAGENES/empanadillas de ojalde.jpeg"><h4>Empanadillas de ojalde 8 un</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Galletas Amor con Hambre 2 un',0.25)">
+<img src="IMAGENES/galletas amor con hambre.jpeg"><h4>Galletas Amor con Hambre 2 por</h4><span>$0.25</span>
+</div>
+
+<div class="card" onclick="agregar('Galletas Amor con Hambre 4 un',0.50)">
+<img src="IMAGENES/galletas amor con hambre.jpeg"><h4>Galletas Amor con Hambre 4 por</h4><span>$0.50</span>
+</div>
+
+<div class="card" onclick="agregar('Galletas Amor con Hambre 8 un',1.00)">
+<img src="IMAGENES/galletas amor con hambre.jpeg"><h4>Galletas Amor con Hambre 8 un</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Masapanes de maíz (6 un)',1.00)">
+<img src="IMAGENES/masapanes.jpeg"><h4>Masapanes de maíz</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Biscochuelos',1.00)">
+<img src="IMAGENES/biscochuelos.jpeg"><h4>Biscochuelos</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Polaca',0.50)">
+<img src="IMAGENES/polaca pequeña.jpeg"><h4>Polaca pequeña</h4><span>$0.50</span>
+</div>
+
+<div class="card" onclick="agregar('Polaca grande',1.00)">
+<img src="IMAGENES/polaca grande.jpeg"><h4>Polaca grande</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Gelatina',0.25)">
+<img src="IMAGENES/gelatina.jpeg"><h4>Gelatina</h4><span>$0.25</span>
+</div>
+
+<div class="card" onclick="agregar('Queso',2.75)">
+<img src="IMAGENES/queso.jpeg"><h4>Queso</h4><span>$2.75</span>
+</div>
+
+<div class="card" onclick="agregar('Yogurt Gonzanameñito',1.00)">
+<img src="IMAGENES/yogurt_gonzanameñito_grande.jpeg"><h4>Yogurt Gonzanameñito</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Yogurt Gonzanameñito mediano',0.50)">
+<img src="IMAGENES/yogurt_gonzanameñito_mediano.jpeg"><h4>Yogurt Gonzanameñito mediano</h4><span>$0.50</span>
+</div>
+
+<div class="card" onclick="agregar('Yogurt Gonzanameñito pequeño',0.25)">
+<img src="IMAGENES/yogurt_gonzanameñito_pequeño.jpeg"><h4>Yogurt Gonzanameñito pequeño</h4><span>$0.25</span>
+</div>
+
+<div class="card" onclick="agregar('Leche',1.00)">
+<img src="IMAGENES/leche.jpeg"><h4>Leche</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Agua 600ml',0.40)">
+<img src="IMAGENES/agua600ml.jpeg"><h4>Agua 600ml</h4><span>$0.40</span>
+</div>
+
+<div class="card" onclick="agregar('Agua 1L',0.60)">
+<img src="IMAGENES/agua1L.jpeg"><h4>Agua 1L</h4><span>$0.60</span>
+</div>
+
+<div class="card" onclick="agregar('Caffé Lato',1.00)">
+<img src="IMAGENES/caffe_lato.jpeg"><h4>Caffé Lato</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Toni Avena',1.00)">
+<img src="IMAGENES/leche_toni_canela.jpeg"><h4>Toni Avena Canela</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Toni Avena',1.00)">
+<img src="IMAGENES/leche_toni_naranjilla.jpeg"><h4>Toni Avena Naranjilla</h4><span>$1.00</span>
+</div>
+    
+<div class="card" onclick="agregar('Leche Toni saborizada',1.00)">
+<img src="IMAGENES/leche_toni_fresa.jpeg"><h4>Leche Toni saborizada frutilla</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Leche Toni saborizada',1.00)">
+<img src="IMAGENES/leche_toni_chocolate.jpeg"><h4>Leche Toni saborizada chocolate</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Forestea vidrio',1.00)">
+<img src="IMAGENES/forestea_horchata_vidrio.jpeg"><h4>Forestea Horchata vidrio </h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Forestea vidrio',1.00)">
+<img src="IMAGENES/forestea_chichamorada_vidrio.jpeg"><h4>Forestea Chicha Morada vidrio </h4><span>$1.00</span>
+</div>
+    
+<div class="card" onclick="agregar('Forestea plástico',0.50)">
+<img src="IMAGENES/forestea_horchata_platico.jpeg"><h4>Forestea Horchata plástico</h4><span>$0.50</span>
+</div>
+
+<div class="card" onclick="agregar('Forestea plástico',0.50)">
+<img src="IMAGENES/forestea_chichamorada_plastico.jpeg"><h4>Forestea Chicha Morada plástico</h4><span>$0.50</span>
+</div>
+    
+<div class="card" onclick="agregar('Leche entera Toni',1.20)">
+<img src="IMAGENES/leche_entera_toni.jpeg"><h4>Leche entera Toni</h4><span>$1.20</span>
+</div>
+
+<div class="card" onclick="agregar('Yogurt Toni con conflex',1.00)">
+<img src="IMAGENES/yogurt_grande.jpeg"><h4>Yogurt Toni con conflex</h4><span>$1.00</span>
+</div>
+
+<div class="card" onclick="agregar('Yogurt Toni con conflex',0.50)">
+<img src="IMAGENES/yogurt_pequeño.jpeg"><h4>Yogurt Toni con conflex pequeño</h4><span>$0.50</span>
+</div>
+    
+</div>
+</section>
+<footer>
+<p>Panadería Cariamanga © 2026</p>
+</footer>
+<script>
+function agregar(nombre, precio) {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    carrito.push({ nombre, precio });
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    alert("Producto agregado");
+}
+</script>
+
+</body>
+</html>

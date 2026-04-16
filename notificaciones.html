@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Notificaciones | Panadería Cariamanga</title>
+<link rel="stylesheet" href="CSS/css/estilos.css">
+</head>
+
+<body>
+
+<!-- ===== BARRA DE NAVEGACIÓN (MISMA QUE LAS OTRAS PÁGINAS) ===== -->
+<header class="navbar">
+
+    <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="pedidos.html">Pedidos</a>
+        <a href="contactos.html">Contactos</a>
+
+        <!-- ICONO NOTIFICACIONES -->
+        <a href="notificaciones.html" class="noti-icon">
+            🔔 <span id="contador">1</span>
+        </a>
+    </nav>
+</header>
+
+<!-- ===== CONTENIDO DE NOTIFICACIONES ===== -->
+<section class="notificaciones">
+    <h2>📦 Notificaciones de pedidos</h2>
+
+    <!-- NOTIFICACIÓN -->
+    <div class="notificacion">
+        <h4>Pedido entregado</h4>
+        <p>✅ Tu pedido ha llegado correctamente a su destino.</p>
+        <small>Fecha y hora: <span id="fecha"></span></small>
+    </div>
+
+    <!-- BOTÓN -->
+    <button class="btn-noti" onclick="marcarLeido()">
+        Marcar como leído
+    </button>
+</section>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+/* FECHA ACTUAL */
+document.getElementById("fecha").innerText =
+    new Date().toLocaleString();
+
+/* MARCAR COMO LEÍDO */
+function marcarLeido() {
+    document.querySelector(".notificacion").style.opacity = "0.5";
+    document.getElementById("contador").innerText = "0";
+    alert("Notificación marcada como leída");
+}
+</script>
+
+</body>
+</html>
